@@ -1,0 +1,50 @@
+name: Publish Whisper Base INT8 assets
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - ".github/workflows/publish-whisper-base.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Download pinned sherpa-onnx Whisper Base export
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir -p dist
+          BASE="https://huggingface.co/csukuangfj/sherpa-onnx-whisper-base/resolve/bb53ee204431c90d314c1cc08d28d23e5b7927cc"
+          curl --fail --location --retry 3 "$BASE/base-encoder.int8.onnx" -o dist/whisper-base-base-encoder.int8.onnx
+          curl --fail --location --retry 3 "$BASE/base-decoder.int8.onnx" -o dist/whisper-base-base-decoder.int8.onnx
+          curl --fail --location --retry 3 "$BASE/base-tokens.txt" -o dist/whisper-base-base-tokens.txt
+      - name: Verify exact sizes and SHA-256
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(stat -c%s dist/whisper-base-base-encoder.int8.onnx)" = "29120534"
+          test "$(stat -c%s dist/whisper-base-base-decoder.int8.onnx)" = "130672026"
+          test "$(stat -c%s dist/whisper-base-base-tokens.txt)" = "816730"
+          echo "0b8fb1304b6109976038efff5ace81720e00386f3ff6b54ee8c75291ca0a1e11  dist/whisper-base-base-encoder.int8.onnx" | sha256sum --check
+          echo "9759d217388a01b3a4c7c15533201067b48ae819c4daafc8624e64b9409dc02d  dist/whisper-base-base-decoder.int8.onnx" | sha256sum --check
+          echo "b34b360dbb493e781e479794586d661700670d65564001f23024971d1f2fa126  dist/whisper-base-base-tokens.txt" | sha256sum --check
+      - name: Publish immutable v27 release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v27
+          name: Whisper Base INT8 (multilingual)
+          target_commitish: ${{ github.sha }}
+          body: |
+            Whisper Base multilingual sherpa-onnx INT8 export.
+            Source: csukuangfj/sherpa-onnx-whisper-base at commit bb53ee204431c90d314c1cc08d28d23e5b7927cc.
+            Original model: OpenAI Whisper, MIT. ONNX export and INT8 quantization: sherpa-onnx (k2-fsa).
+            Files are byte-for-byte pinned and SHA-256 verified in this workflow.
+          files: |
+            dist/whisper-base-base-encoder.int8.onnx
+            dist/whisper-base-base-decoder.int8.onnx
+            dist/whisper-base-base-tokens.txt
