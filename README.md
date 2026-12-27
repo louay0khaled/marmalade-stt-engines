@@ -572,6 +572,210 @@ in ufak AI's own int8 sherpa-onnx export: `sherpa-onnx-tdt/` at commit
 [ATTRIBUTION.md](https://huggingface.co/ufakai/ufakzeka-kulak/blob/886194bb06f71460169cd741e1fd8ed515fd9d1c/ATTRIBUTION.md)
 and NOTICE.
 
+### v30: Urdu GigaAM (rights-clear), 4-bit ONNX
+
+| Asset | Bytes | SHA-256 |
+|---|---|---|
+| `urdu-gigaam-model.q4.onnx` | 152,705,137 | `7a5119ae946a1e94f29e70f50ca2fa3cb430ff518960dd05bc6a4c4b07f56db1` |
+| `urdu-gigaam-tokens.txt` | 637 | `ec162113637f2e559071b97ea1f602977e81e53a323fe769f813569798c75e92` |
+
+Urdu GigaAM (rights-clear) by umairmukati: a speech recognition model for Urdu: GigaAM-Multilingual's encoder with a character CTC head. This is the variant its author trained only on speech recorded for its corpora and released under CC0 or CC BY. It is built on GigaAM-Multilingual by Sber, Copyright (c) 2026 Giga, MIT License (https://huggingface.co/ai-sage/GigaAM-Multilingual). It writes few punctuation marks and no English.
+
+Source: [umairmukati/urdu-gigaam](https://huggingface.co/umairmukati/urdu-gigaam) at commit `a598e92814dbdcf272ac79bc0c6ef23eb3c2d0bf` (folder `rights-clear`).
+
+How the files were made: The checkpoint was exported to ONNX in the layout sherpa-onnx's NeMo CTC recognizer loads for GigaAM models. Its 161 linear layers were stored as symmetric 4-bit weights in blocks of 32 (ONNX Runtime's `MatMulNBits`), each block's scale the one with the smallest squared error. The tokens file is the checkpoint's vocabulary in sherpa-onnx's format. No retraining or fine-tuning was involved.
+
+Trained on, as the card credits: IndicVoices, Urdu (AI4Bharat, CC BY 4.0); Kathbath, Urdu (AI4Bharat, CC0 or CC BY 4.0); Common Voice, Urdu (Mozilla and its volunteers, CC0); FLEURS, Urdu (Google, CC BY 4.0).
+
+### v31: HiTZ Basque Conformer-Transducer v2, int8 ONNX
+
+| Asset | Bytes | SHA-256 |
+|---|---|---|
+| `hitz-eu-conformer-v2-encoder.int8.onnx` | 137,421,363 | `67acbe073855f94cba2824b4a54eeaa00680063c105a17564224a66d1edc4a65` |
+| `hitz-eu-conformer-v2-decoder.int8.onnx` | 3,628,184 | `82c24e6db04e7fdc49d4af5317b0fdd01c5126ca25d964f38ca524090db17d32` |
+| `hitz-eu-conformer-v2-joiner.int8.onnx` | 1,078,452 | `83af59485659b52d8cc7660ad1b87d8bcb8ccecac2835b998d4eeb8b06b1b988` |
+| `hitz-eu-conformer-v2-tokens.txt` | 5,699 | `fa69a313c570da8abfbf57f9bf7516a18f7e607d489e66ea490084b300d0dfd9` |
+
+HiTZ Basque Conformer-Transducer v2 by the HiTZ Basque Center for Language Technology: a Conformer transducer for Basque speech recognition. It is built on NVIDIA's stt_es_conformer_transducer_large (https://huggingface.co/nvidia/stt_es_conformer_transducer_large), CC BY 4.0. It writes lower case without punctuation, numbers as words.
+
+Source: [HiTZ/stt_eu_conformer_transducer_large_v2](https://huggingface.co/HiTZ/stt_eu_conformer_transducer_large_v2) at commit `3037d48dba04505601f1c6ff7a9516a9a6688e44`.
+
+How the files were made: The checkpoint was loaded in NeMo and its transducer (encoder, prediction network and joint network) exported to fp32 ONNX in the layout sherpa-onnx's offline NeMo transducer recognizer loads, with the metadata it reads. ONNX Runtime's dynamic quantization then made them int8: the encoder QUInt8 per tensor, the decoder and joiner QInt8. The tokens file is the checkpoint's vocabulary in sherpa-onnx's format. No retraining or fine-tuning was involved.
+
+### v32: FABRA STT v1 (Catalan), int8 ONNX
+
+| Asset | Bytes | SHA-256 |
+|---|---|---|
+| `fabra-ca-conformer-encoder.int8.onnx` | 137,421,384 | `4212a4ea74fe7b1d0abe9dc6dd291e84a14df672983d6972ba1718d547269db4` |
+| `fabra-ca-conformer-decoder.int8.onnx` | 3,464,344 | `d514afe0c7e2a4c7619f39a46be39f3e1c703aa2440f57417ea626c7f04cee71` |
+| `fabra-ca-conformer-joiner.int8.onnx` | 913,588 | `10c47e2b9c95c725c4e25e6dbb29de8a13ffc6963a854f65f10060af39d750b2` |
+| `fabra-ca-conformer-tokens.txt` | 1,955 | `0451223f8209d957022aa856857a470731b2dbbcf2ea39e83dee2f298d45682c` |
+
+FABRA STT v1 (Catalan) by Unai Palma: a Conformer transducer for Catalan speech recognition. It is built on stt_ca-es_conformer_transducer_large by Projecte AINA / Barcelona Supercomputing Center (https://huggingface.co/projecte-aina/stt_ca-es_conformer_transducer_large), CC BY 4.0, itself built on NVIDIA's NeMo Conformer-Transducer models, CC BY 4.0. It writes lower case without punctuation, numbers as words.
+
+Source: [palmaunai/fabra-stt-ca-conformer-transducer-large-v1](https://huggingface.co/palmaunai/fabra-stt-ca-conformer-transducer-large-v1) at commit `58be26ff707bc82d3729051133c3f2a54f834f91`.
+
+How the files were made: The checkpoint was loaded in NeMo and its transducer (encoder, prediction network and joint network) exported to fp32 ONNX in the layout sherpa-onnx's offline NeMo transducer recognizer loads, with the metadata it reads. ONNX Runtime's dynamic quantization then made them int8: the encoder QUInt8 per tensor, the decoder and joiner QInt8. The tokens file is the checkpoint's vocabulary in sherpa-onnx's format. No retraining or fine-tuning was involved.
+
+Fine-tuned, as the card credits, on Common Voice, Catalan (Mozilla, CC0) and FLEURS, Catalan (Google, CC BY 4.0).
+
+### v33: Shenava 115M (Persian), 4-bit ONNX
+
+| Asset | Bytes | SHA-256 |
+|---|---|---|
+| `shenava-fa-115m-encoder.q4.onnx` | 70,237,542 | `431d2aa5324eddc5f0491c4d2cd9d38822e26dee8c0d4fcda38220a49d3395d8` |
+| `shenava-fa-115m-decoder.int8.onnx` | 3,955,863 | `8d2a3d7be21df8b1e56f27a63638e5202e4943bb5eac6577b6a113afec944419` |
+| `shenava-fa-115m-joiner.int8.onnx` | 1,408,180 | `c7595f116ce98dcf60f15fdcda53bbb58d4f5210965abee5e829f5f538ac7eb6` |
+| `shenava-fa-115m-tokens.txt` | 11,862 | `9fdf2c0e7a00b1d6ce223a32a6e5e62a60a08767058d26c5f96021cd000ddda8` |
+
+Shenava 115M (Persian) by Reza2kn: a FastConformer for Persian speech recognition. It is built on NVIDIA's stt_fa_fastconformer_hybrid_large (https://huggingface.co/nvidia/stt_fa_fastconformer_hybrid_large), CC BY 4.0. It writes no punctuation.
+
+Source: [Reza2kn/shenava-fa-fastconformer-115m](https://huggingface.co/Reza2kn/shenava-fa-fastconformer-115m) at commit `5c4380e9e8c60cfe5ea5081e87b7a7fa45bd32e2`.
+
+How the files were made: The checkpoint was loaded in NeMo and its transducer (encoder, prediction network and joint network) exported to fp32 ONNX in the layout sherpa-onnx's offline NeMo transducer recognizer loads, with the metadata it reads. The encoder's 188 linear layers were stored as symmetric 4-bit weights in blocks of 32 (ONNX Runtime's `MatMulNBits`), each block's scale the one with the smallest squared error; the decoder and joiner were quantized to int8 (QInt8). The model's separate CTC head was left out. The tokens file is the checkpoint's vocabulary in sherpa-onnx's format. No retraining or fine-tuning was involved.
+
+### v34: Vosk small streaming Bengali, int8 ONNX
+
+| Asset | Bytes | SHA-256 |
+|---|---|---|
+| `vosk-small-streaming-bn-640ms-encoder.int8.onnx` | 26,214,060 | `8457d3a60b2baf0cf98079f3480ef7f192f62b0f7c6312dd181f9cf36869449a` |
+| `vosk-small-streaming-bn-640ms-decoder.onnx` | 2,093,080 | `fc03e8ca154593b95748198a56de115d4e6048d97c41692f93dfefb05f3693b4` |
+| `vosk-small-streaming-bn-640ms-joiner.int8.onnx` | 259,417 | `2b2a22fbe5b79b0c900541f10cff1ac5518bd210e4c127cd647a31d8b286e25d` |
+| `vosk-small-streaming-bn-640ms-tokens.txt` | 6,252 | `6f3a4d64d7da07e7dd7f3fd679e07607be3ec149d1b807726dbb8bbcc80a9fe1` |
+
+Vosk small streaming Bengali by Alpha Cephei: a small streaming Zipformer2 transducer for Bengali speech recognition, trained with k2-fsa's icefall, with 640 ms chunks. It writes no punctuation.
+
+Source: [alphacep/vosk-model-small-streaming-bn](https://huggingface.co/alphacep/vosk-model-small-streaming-bn) at commit `501097ae5257e5859d7956b50e4ba53a3f2be106`.
+
+How the files were made: The authors' fp32 streaming export (`am-onnx/`) had the matrix multiplications of its encoder and joiner quantized to int8 with ONNX Runtime's dynamic quantization, its metadata kept. The decoder and the tokens file are the authors', unchanged. No retraining or fine-tuning was involved.
+
+### v35: Koyal Hindi 120M, 4-bit ONNX
+
+| Asset | Bytes | SHA-256 |
+|---|---|---|
+| `koyal-hi-120m-encoder.q4.onnx` | 82,338,113 | `ef979e183e2c51c3419c5be23586f54e5e9f213ffe4ddfbe851661e436e4d929` |
+| `koyal-hi-120m-decoder.int8.onnx` | 3,628,526 | `82cb70a636b111f45b89daffeccbba0a7904aea291013c29065d7b2648502fbb` |
+| `koyal-hi-120m-joiner.int8.onnx` | 1,091,143 | `bff5ef907b45d8d03ddda0c4712a0310be5e531b86f7a6058e81cabd18d8e4a7` |
+| `koyal-hi-120m-tokens.txt` | 6,038 | `2b079c26dfcb4e9246f9703f1f16aff11b1abd2950d28ca1d9af5a1cd79d6e54` |
+
+Koyal Hindi 120M by Adalat AI: a Conformer transducer for Hindi speech recognition, with punctuation and written numerals; the original model is https://huggingface.co/adalat-ai/koyal-hi-120m-1.0. Its encoder was initialised from the MahaDhwani pretrained Conformer by AI4Bharat, Copyright (c) 2025 AI4Bhārat, MIT License (https://huggingface.co/ai4bharat/MahaDhwani_pretrained_conformer, https://github.com/AI4Bharat/MahaDhwani).
+
+Source: [adalat-ai/koyal-hi-120m-1.0-onnx](https://huggingface.co/adalat-ai/koyal-hi-120m-1.0-onnx) at commit `7430294230d0eb468efaba028bf410226a8c5ca4`.
+
+How the files were made: Adalat AI's fp32 ONNX files were rearranged for sherpa-onnx's offline NeMo transducer recognizer: the combined decoder and joint graph was cut in two and the metadata added. The encoder's 188 linear layers were stored as symmetric 4-bit weights in blocks of 32 (ONNX Runtime's `MatMulNBits`), each block's scale the one with the smallest squared error; the decoder and joiner were quantized to int8 (QInt8). The tokens file is their vocabulary in sherpa-onnx's format. No retraining or fine-tuning was involved.
+
+References the card asks to cite: Bhogale et al., Towards Bringing Parity in Pretraining Datasets for Low-resource Indian Languages (MahaDhwani), ICASSP 2025, doi:10.1109/ICASSP49660.2025.10888018; Manohar et al., SCRIBE: Diagnostic Evaluation and Rich Transcription Models for Indic ASR, arXiv:2605.20712, 2026.
+
+### v36: Pianissimo-no (Norwegian), 4-bit ONNX
+
+| Asset | Bytes | SHA-256 |
+|---|---|---|
+| `pianissimo-no-encoder.int8.onnx` | 985,359 | `9bcba43062ed91eaeffd8876a3b0c587c27c02ec17a00e807a0b7d8425bc3f62` |
+| `pianissimo-no-encoder.nn.int8.onnx` | 985,359 | `8ff7f58f9744aed8f52586c3772f680347c52cfe58529160fc5e6d7c2b7f4ffb` |
+| `pianissimo-no-encoder.int8.weights` | 388,612,096 | `c2a689458a23fa339f3241544ebcedf864359263b28425c72949d20bfb5ebbdf` |
+| `pianissimo-no-decoder.int8.onnx` | 11,846,429 | `1b35f5c39793e0378b140de291038ff363e1dcfd0b359a14ba84e775ad27f0d0` |
+| `pianissimo-no-joiner.int8.onnx` | 6,403,156 | `8a302d2acca889d052fce47ca5680b0dabfee3b8234fb6b4496a93a6baf7717e` |
+| `pianissimo-no-tokens.txt` | 93,939 | `d58544679ea4bc6ac563d1f545eb7d474bd6cfa467f0a6e2c1dc1c7d37e3c35d` |
+
+Pianissimo-no (Norwegian) by Klang AI: a speech recognition model for Norwegian, Bokmål and Nynorsk. It is built on NVIDIA's Parakeet TDT 0.6B v3 (https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3), CC BY 4.0.
+
+Source: [KlangAI/pianissimo-no](https://huggingface.co/KlangAI/pianissimo-no) at commit `9706b5c5d546e643ded001fe299cd8d2b371627f` (the encoder); [KlangAI/pianissimo-no-onnx](https://huggingface.co/KlangAI/pianissimo-no-onnx) at commit `787efb7be7493f05df20fa8693772d68ce1f3304` (the other parts).
+
+How the files were made: Klang AI's encoder limits attention to a window of 20.5 s to each side. It was exported from their checkpoint with ordinary full attention instead, using the same weights: up to 20.5 s of audio the two give the same output, and on longer audio each frame sees more context. Klang AI's layers that select the written form were added, set to Bokmål in `encoder.int8.onnx` and to Nynorsk in `encoder.nn.int8.onnx`; both graphs read their weights from `encoder.int8.weights`. The encoder's 265 linear layers were stored as symmetric 4-bit weights in blocks of 32 (ONNX Runtime's `MatMulNBits`), with scales weighted by calibration statistics from 96 clips of NB Samtale's validation split (Språkbanken, CC0), and the two layers of the written form as 8-bit, so the file names' "int8" is only the name the app looks for. The combined decoder and joint graph was cut in two and quantized to int8 (QInt8). The tokens file is Klang AI's vocabulary in sherpa-onnx's format. No retraining or fine-tuning was involved.
+
+### v37: wav2vec 2.0 XLSR-53 Faroese, int8 ONNX
+
+| Asset | Bytes | SHA-256 |
+|---|---|---|
+| `xlsr-faroese-model.int8.onnx` | 355,063,696 | `53b94438001ba0714476c4185ed8e99cb5a96b377bf715b88010800ef48a2d4f` |
+| `xlsr-faroese-tokens.txt` | 248 | `fba48f3756dc97b913de7a3ceeaf8e7e68bb4ad5d6db1f99809bdfaaa8a2c889` |
+
+wav2vec 2.0 XLSR-53 Faroese by Carlos Daniel Hernández Mena: a speech recognition model for Faroese. It is built on Meta's wav2vec2-large-xlsr-53 (https://huggingface.co/facebook/wav2vec2-large-xlsr-53), Apache License 2.0. It writes lower case without punctuation.
+
+Source: [carlosdanielhernandezmena/wav2vec2-large-xlsr-53-faroese-100h](https://huggingface.co/carlosdanielhernandezmena/wav2vec2-large-xlsr-53-faroese-100h) at commit `6bef571b4fea8fb26a72312f5b9baa97eb0b0c32`.
+
+How the files were made: The checkpoint was exported to ONNX in the layout sherpa-onnx's Omnilingual ASR recognizer loads, its unknown-letter output switched off, and its matrix multiplications quantized to int8 with ONNX Runtime's dynamic quantization. The tokens file is the model's letters in sherpa-onnx's format. No retraining or fine-tuning was involved.
+
+Fine-tuned on Ravnursson Faroese Speech and Transcripts (http://hdl.handle.net/20.500.12537/276), released by the Ravnur Project.
+
+### v38: Lomasub-open (Thai), int8 ONNX
+
+| Asset | Bytes | SHA-256 |
+|---|---|---|
+| `lomasub-open-encoder.int8.onnx` | 102,931,055 | `fd9023e70b2d1b7d8e251ab0ecb0344ad906845ef1121e0d4dd0d66a1c81e220` |
+| `lomasub-open-decoder.int8.onnx` | 195,073,226 | `2335e4a1ff1facc9140b9ee86f22223805c8ff47b31842059bff4a27ee75d5cd` |
+| `lomasub-open-tokens.txt` | 929,249 | `12ac9ded40445e34742114b62859ddbfe4c759b9a853c697f58ed1d18a82c7ae` |
+
+Lomasub-open (Thai) by Nawawit Kessaraphong: a speech recognition model for Thai. It is built on Whisper small by OpenAI, Copyright (c) 2022 OpenAI, MIT License (https://github.com/openai/whisper). It writes no punctuation.
+
+Source: [lomasub/lomasub-open-onnx](https://huggingface.co/lomasub/lomasub-open-onnx) at commit `dbddd3ea9c46022ef552192d2c35de3c7db7a1cf`; [lomasub/lomasub-open](https://huggingface.co/lomasub/lomasub-open) at commit `a72b343410d960b3cc9698b517345ccd0eefc13c` (12 rows of the encoder's position table).
+
+How the files were made: these are the author's int8 files, with one change to the encoder: the last 12 of the 1,500 rows of its position table were replaced with those of the author's later checkpoint, which fixes repeated or made-up text when speech fills the whole 30-second window. Everything else in the encoder, the decoder and the tokens file are the author's, unchanged.
+
+### v39: Addis Scribe Streaming (Swahili), int8 ONNX, 1120 ms chunks
+
+| Asset | Bytes | SHA-256 |
+|---|---|---|
+| `addis-scribe-sw-streaming-1120ms-encoder.int8.onnx` | 657,600,144 | `6b96a60f379201e34b17639c2f24d0240b89b3bc9aca99f42124400295339e1b` |
+| `addis-scribe-sw-streaming-1120ms-decoder.int8.onnx` | 14,978,075 | `76c2c77917df6d7ebd90799156e88b6b59e7f5d9fd0649d434379e064cb38eca` |
+| `addis-scribe-sw-streaming-1120ms-joiner.int8.onnx` | 9,504,438 | `2f36c3a313317243eb6f8f77f20c43148fa0e3516032db5f7f75eb8e9a0787dd` |
+| `addis-scribe-sw-streaming-1120ms-tokens.txt` | 131,440 | `729cc103155bafa785f9cd45746cd41cabe97eab7182fc04d594129587958f8a` |
+
+Addis Scribe Streaming (Swahili) by Addis AI: a streaming speech recognition model for Swahili. It is built on Nemotron 3.5 ASR — Swahili (streaming) by Tony Kipkemboi (https://huggingface.co/Tonykip/nemotron-3.5-swahili-streaming-asr), itself built on NVIDIA's Nemotron 3.5 ASR Streaming 0.6B (https://huggingface.co/nvidia/nemotron-3.5-asr-streaming-0.6b), both under OpenMDW-1.1.
+
+Source: [addisai/addis-scribe-swahili-streaming](https://huggingface.co/addisai/addis-scribe-swahili-streaming) at commit `f9d460131702f6463c391c8dbc47192d519c77b8`.
+
+How the files were made: The checkpoint's transducer was exported to ONNX with k2-fsa's sherpa-onnx export script for Nemotron 3.5, at 1120 ms chunks and with the Swahili prompt (`sw-KE`) as its default, and quantized to int8 with ONNX Runtime's dynamic quantization. The tokens file is the checkpoint's vocabulary in sherpa-onnx's format. No retraining or fine-tuning was involved.
+
+Tony Kipkemboi's model was trained on badrex/swahili-speech-400hr (CC BY 4.0, Afrivoice / DigitalUmuganda).
+
+### v40: Tiny Malaysian STT Transducer (Malay), int8 ONNX
+
+| Asset | Bytes | SHA-256 |
+|---|---|---|
+| `tiny-malaysian-encoder.int8.onnx` | 39,551,017 | `74b67d9650ab7f6d4452c2fde0a0a63637ca2fd3b66048f4c94a40dd39f8267c` |
+| `tiny-malaysian-decoder.int8.onnx` | 6,672,512 | `4402a37175b5e3c3c0c0c043757a491dd20e67347c55d90d3d3e0dec9b7a842e` |
+| `tiny-malaysian-joiner.int8.onnx` | 3,584,346 | `10c7a3acb2af86c36d26c8d4d37318ef9c546bb8707db9c0e6e47943d68522fe` |
+| `tiny-malaysian-tokens.txt` | 75,767 | `5e45859f93c2ee11bbc52cd8394a1c845814f7110fb25b25b68441187d585604` |
+
+Tiny Malaysian STT Transducer (Malay) by Scicom: a small Zipformer2 transducer for speech recognition in Malaysia's languages; the app offers it for Malay.
+
+Source: [Scicom-intl/Tiny-Malaysian-STT-Transducer](https://huggingface.co/Scicom-intl/Tiny-Malaysian-STT-Transducer) at commit `2468e86fe1110cf9ce546ec97a5923b30db9183e`.
+
+These are Scicom's own int8 sherpa-onnx files, unchanged.
+
+### v41: NCSpeech FastConformer (Filipino), 8-bit ONNX
+
+| Asset | Bytes | SHA-256 |
+|---|---|---|
+| `ncspeech-fil-encoder.int8.onnx` | 114,220,902 | `971cf081d8cef1032061133eee86660e467be08ca85c3187ab79178b15ee9d97` |
+| `ncspeech-fil-decoder.int8.onnx` | 3,956,206 | `34d22d95aa113d64b4db84ea2769f7ac835a24b239250867883cb8fc4bca4dc9` |
+| `ncspeech-fil-joiner.int8.onnx` | 1,420,186 | `7f4c18f051101c7db2996c31fed7b8d115940e7915b25f0ba0c56112eaac4e42` |
+| `ncspeech-fil-tokens.txt` | 11,651 | `53a69a87a034344d681ed236cb5da18a0bf8cab54b0d48bc4a255f0e0a295de5` |
+
+NCSpeech FastConformer (Filipino) by NCSpeech: a FastConformer for Filipino (Tagalog) speech recognition; the original model is https://huggingface.co/NCSpeech/stt_tl_fastconformer_hybrid_large. OpenVoiceOS exported it to ONNX and publishes that export under the same license. It writes lower case without punctuation.
+
+Source: [OpenVoiceOS-Model-Exports/stt-tl-fastconformer-hybrid-large-onnx](https://huggingface.co/OpenVoiceOS-Model-Exports/stt-tl-fastconformer-hybrid-large-onnx) at commit `e7eb84062e138d2f531ef349f0c5a164846c019b`.
+
+How the files were made: OpenVoiceOS's fp32 ONNX files were rearranged for sherpa-onnx's offline NeMo transducer recognizer: the combined decoder and joint graph was cut in two and the metadata added. The encoder's 188 linear layers were stored as 8-bit weights in blocks of 128 (ONNX Runtime's `MatMulNBits`); the decoder and joiner were quantized to int8 (QInt8). The tokens file is their vocabulary in sherpa-onnx's format. No retraining or fine-tuning was involved.
+
+### v42: Zipformer2 66M streaming Hebrew, int8 ONNX
+
+| Asset | Bytes | SHA-256 |
+|---|---|---|
+| `zipformer-he-streaming-1280ms-encoder.int8.onnx` | 70,478,964 | `6c6febcb74a09435315a1d872a6539f6e7fc2c333533f14c74edc0e85c49ffcd` |
+| `zipformer-he-streaming-1280ms-decoder.int8.onnx` | 1,049,105 | `feb03e7c8aa761593a9284a6fa1e91259be3702de75f630062256c1a59c5a906` |
+| `zipformer-he-streaming-1280ms-joiner.int8.onnx` | 771,805 | `1d2c6d8e6dabc5eb52de52e95718e9bdfbffbfe7ead3808fb5ffd74e83bd9cae` |
+| `zipformer-he-streaming-1280ms-tokens.txt` | 17,086 | `e4ebb5e72a6aeef47437a55fa2308ebbedb7c51c557de7a89bf965c23ea9af4a` |
+
+Zipformer2 66M streaming Hebrew by thewh1teagle: a streaming Zipformer2 transducer for Hebrew speech recognition, with 1.28 s chunks. It is built on k2-fsa / icefall's English streaming Zipformer (https://huggingface.co/Zengwei/icefall-asr-librispeech-streaming-zipformer-2023-05-17, https://github.com/k2-fsa/icefall), Apache License 2.0.
+
+Source: [thewh1teagle/zipformer2-66m-streaming-he](https://huggingface.co/thewh1teagle/zipformer2-66m-streaming-he) at commit `6c07526ebfdfc71d12ed4ce6aaebe32774a2613a` (folder `sherpa-onnx`).
+
+These are thewh1teagle's own int8 sherpa-onnx files, unchanged.
+
+Trained on audio from ivrit.ai (https://www.ivrit.ai, license: https://www.ivrit.ai/en/the-license/).
+
 ## License
 
 | Release | License | Text |
@@ -581,6 +785,19 @@ and NOTICE.
 | v6 | MIT License, Copyright (c) 2022 OpenAI | [LICENSES/MIT-openai-whisper.txt](LICENSES/MIT-openai-whisper.txt) |
 | v7, v8, v11, v17, v24, v25, v26 | Apache License 2.0 | [LICENSES/Apache-2.0.txt](LICENSES/Apache-2.0.txt) |
 | v22, v23 | MIT License, Copyright (c) 2026 Giga | [LICENSES/MIT-gigaam.txt](LICENSES/MIT-gigaam.txt) |
+| v30 | MIT License (the base model: Copyright (c) 2026 Giga) | [LICENSES/MIT-gigaam.txt](LICENSES/MIT-gigaam.txt) |
+| v31 | Apache License 2.0 | [LICENSES/Apache-2.0.txt](LICENSES/Apache-2.0.txt) |
+| v32 | Creative Commons Attribution 4.0 International (CC BY 4.0) | [LICENSES/CC-BY-4.0.txt](LICENSES/CC-BY-4.0.txt) |
+| v33 | Apache License 2.0 | [LICENSES/Apache-2.0.txt](LICENSES/Apache-2.0.txt) |
+| v34 | Apache License 2.0 | [LICENSES/Apache-2.0.txt](LICENSES/Apache-2.0.txt) |
+| v35 | Creative Commons Attribution 4.0 International (CC BY 4.0) | [LICENSES/CC-BY-4.0.txt](LICENSES/CC-BY-4.0.txt) |
+| v36 | Creative Commons Attribution 4.0 International (CC BY 4.0) | [LICENSES/CC-BY-4.0.txt](LICENSES/CC-BY-4.0.txt) |
+| v37 | Creative Commons Attribution 4.0 International (CC BY 4.0) | [LICENSES/CC-BY-4.0.txt](LICENSES/CC-BY-4.0.txt) |
+| v38 | Apache License 2.0 | [LICENSES/Apache-2.0.txt](LICENSES/Apache-2.0.txt) |
+| v39 | OpenMDW License Agreement, version 1.1 | [LICENSES/OpenMDW-1.1.txt](LICENSES/OpenMDW-1.1.txt) |
+| v40 | Apache License 2.0 | [LICENSES/Apache-2.0.txt](LICENSES/Apache-2.0.txt) |
+| v41 | Creative Commons Attribution 4.0 International (CC BY 4.0) | [LICENSES/CC-BY-4.0.txt](LICENSES/CC-BY-4.0.txt) |
+| v42 | Creative Commons Attribution 4.0 International (CC BY 4.0) | [LICENSES/CC-BY-4.0.txt](LICENSES/CC-BY-4.0.txt) |
 
 Attribution, copyright notices and the list of changes for each release
 are in [NOTICE](NOTICE).

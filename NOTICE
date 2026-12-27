@@ -543,3 +543,456 @@ OWSM v4 data and YODAS v3 (ESPnet) and their original uploaders (CC BY
 (© 2026 PatientDesk AI, CC BY 4.0); MUSAN noise (CC BY 4.0) and the
 OpenSLR simulated room responses (Apache-2.0) for augmentation. Listing
 a source does not mean its authors endorse the model.
+
+------------------------------------------------------------------------
+
+Urdu GigaAM (rights-clear), 4-bit ONNX (release v30)
+
+  urdu-gigaam-model.q4.onnx
+  urdu-gigaam-tokens.txt
+
+Urdu GigaAM (rights-clear) was created by umairmukati:
+https://huggingface.co/umairmukati/urdu-gigaam
+(commit a598e92814dbdcf272ac79bc0c6ef23eb3c2d0bf, folder rights-clear)
+
+The model card states the MIT License without a copyright line. GigaAM's
+MIT text and copyright line are in LICENSES/MIT-gigaam.txt.
+
+It is built on GigaAM-Multilingual by Sber, Copyright (c) 2026 Giga, MIT
+License (https://huggingface.co/ai-sage/GigaAM-Multilingual).
+
+License: MIT License, as the model card states.
+
+Modified, here: The checkpoint was exported to ONNX in the layout
+sherpa-onnx's NeMo CTC recognizer loads for GigaAM models. Its 161
+linear layers were stored as symmetric 4-bit weights in blocks of 32
+(ONNX Runtime's MatMulNBits), each block's scale the one with the
+smallest squared error. The tokens file is the checkpoint's vocabulary
+in sherpa-onnx's format. No retraining or fine-tuning was involved.
+
+Trained on, as the card credits: IndicVoices, Urdu (AI4Bharat, CC BY
+4.0); Kathbath, Urdu (AI4Bharat, CC0 or CC BY 4.0); Common Voice, Urdu
+(Mozilla and its volunteers, CC0); FLEURS, Urdu (Google, CC BY 4.0).
+
+Provided as-is, without warranties of any kind. No endorsement by the
+authors is implied.
+
+------------------------------------------------------------------------
+
+HiTZ Basque Conformer-Transducer v2, int8 ONNX (release v31)
+
+  hitz-eu-conformer-v2-encoder.int8.onnx
+  hitz-eu-conformer-v2-decoder.int8.onnx
+  hitz-eu-conformer-v2-joiner.int8.onnx
+  hitz-eu-conformer-v2-tokens.txt
+
+HiTZ Basque Conformer-Transducer v2 was created by the HiTZ Basque
+Center for Language Technology:
+https://huggingface.co/HiTZ/stt_eu_conformer_transducer_large_v2
+(commit 3037d48dba04505601f1c6ff7a9516a9a6688e44)
+
+Copyright (c) 2025 HiTZ Basque Center for Language Technology - Aholab
+Signal Processing Laboratory, University of the Basque Country UPV/EHU.
+
+It is built on NVIDIA's stt_es_conformer_transducer_large
+(https://huggingface.co/nvidia/stt_es_conformer_transducer_large), CC BY
+4.0.
+
+License: Apache License 2.0, as the model card states. The text is in
+LICENSES/Apache-2.0.txt. License text of the model it is built on:
+LICENSES/CC-BY-4.0.txt.
+
+Modified, here: The checkpoint was loaded in NeMo and its transducer
+(encoder, prediction network and joint network) exported to fp32 ONNX in
+the layout sherpa-onnx's offline NeMo transducer recognizer loads, with
+the metadata it reads. ONNX Runtime's dynamic quantization then made
+them int8: the encoder QUInt8 per tensor, the decoder and joiner QInt8.
+The tokens file is the checkpoint's vocabulary in sherpa-onnx's format.
+No retraining or fine-tuning was involved.
+
+Provided as-is, without warranties of any kind. No endorsement by the
+authors is implied.
+
+------------------------------------------------------------------------
+
+FABRA STT v1 (Catalan), int8 ONNX (release v32)
+
+  fabra-ca-conformer-encoder.int8.onnx
+  fabra-ca-conformer-decoder.int8.onnx
+  fabra-ca-conformer-joiner.int8.onnx
+  fabra-ca-conformer-tokens.txt
+
+FABRA STT v1 (Catalan) was created by Unai Palma:
+https://huggingface.co/palmaunai/fabra-stt-ca-conformer-transducer-large-v1
+(commit 58be26ff707bc82d3729051133c3f2a54f834f91)
+
+No copyright notice is supplied with the model.
+
+It is built on stt_ca-es_conformer_transducer_large by Projecte AINA /
+Barcelona Supercomputing Center
+(https://huggingface.co/projecte-aina/stt_ca-es_conformer_transducer_large),
+CC BY 4.0, itself built on NVIDIA's NeMo Conformer-Transducer models, CC
+BY 4.0.
+
+License: Creative Commons Attribution 4.0 International (CC BY 4.0), as
+the model card states. The text is in LICENSES/CC-BY-4.0.txt.
+
+Modified, here: The checkpoint was loaded in NeMo and its transducer
+(encoder, prediction network and joint network) exported to fp32 ONNX in
+the layout sherpa-onnx's offline NeMo transducer recognizer loads, with
+the metadata it reads. ONNX Runtime's dynamic quantization then made
+them int8: the encoder QUInt8 per tensor, the decoder and joiner QInt8.
+The tokens file is the checkpoint's vocabulary in sherpa-onnx's format.
+No retraining or fine-tuning was involved.
+
+Fine-tuned, as the card credits, on Common Voice, Catalan (Mozilla, CC0)
+and FLEURS, Catalan (Google, CC BY 4.0).
+
+Provided as-is, without warranties of any kind. No endorsement by the
+authors is implied.
+
+------------------------------------------------------------------------
+
+Shenava 115M (Persian), 4-bit ONNX (release v33)
+
+  shenava-fa-115m-encoder.q4.onnx
+  shenava-fa-115m-decoder.int8.onnx
+  shenava-fa-115m-joiner.int8.onnx
+  shenava-fa-115m-tokens.txt
+
+Shenava 115M (Persian) was created by Reza2kn:
+https://huggingface.co/Reza2kn/shenava-fa-fastconformer-115m
+(commit 5c4380e9e8c60cfe5ea5081e87b7a7fa45bd32e2)
+
+The model's LICENSE file is the Apache License 2.0 with its copyright
+line left as the blank template; no other copyright notice is supplied.
+
+It is built on NVIDIA's stt_fa_fastconformer_hybrid_large
+(https://huggingface.co/nvidia/stt_fa_fastconformer_hybrid_large), CC BY
+4.0.
+
+License: Apache License 2.0, as the model card states. The text is in
+LICENSES/Apache-2.0.txt. License text of the model it is built on:
+LICENSES/CC-BY-4.0.txt.
+
+Modified, here: The checkpoint was loaded in NeMo and its transducer
+(encoder, prediction network and joint network) exported to fp32 ONNX in
+the layout sherpa-onnx's offline NeMo transducer recognizer loads, with
+the metadata it reads. The encoder's 188 linear layers were stored as
+symmetric 4-bit weights in blocks of 32 (ONNX Runtime's MatMulNBits),
+each block's scale the one with the smallest squared error; the decoder
+and joiner were quantized to int8 (QInt8). The model's separate CTC head
+was left out. The tokens file is the checkpoint's vocabulary in
+sherpa-onnx's format. No retraining or fine-tuning was involved.
+
+Provided as-is, without warranties of any kind. No endorsement by the
+authors is implied.
+
+------------------------------------------------------------------------
+
+Vosk small streaming Bengali, int8 ONNX (release v34)
+
+  vosk-small-streaming-bn-640ms-encoder.int8.onnx
+  vosk-small-streaming-bn-640ms-decoder.onnx
+  vosk-small-streaming-bn-640ms-joiner.int8.onnx
+  vosk-small-streaming-bn-640ms-tokens.txt
+
+Vosk small streaming Bengali was created by Alpha Cephei:
+https://huggingface.co/alphacep/vosk-model-small-streaming-bn
+(commit 501097ae5257e5859d7956b50e4ba53a3f2be106)
+
+No copyright notice or license file is supplied with the model; its card
+states the Apache License 2.0.
+
+License: Apache License 2.0, as the model card states. The text is in
+LICENSES/Apache-2.0.txt.
+
+Modified, here: The authors' fp32 streaming export (am-onnx/) had the
+matrix multiplications of its encoder and joiner quantized to int8 with
+ONNX Runtime's dynamic quantization, its metadata kept. The decoder and
+the tokens file are the authors', unchanged. No retraining or
+fine-tuning was involved.
+
+Provided as-is, without warranties of any kind. No endorsement by the
+authors is implied.
+
+------------------------------------------------------------------------
+
+Koyal Hindi 120M, 4-bit ONNX (release v35)
+
+  koyal-hi-120m-encoder.q4.onnx
+  koyal-hi-120m-decoder.int8.onnx
+  koyal-hi-120m-joiner.int8.onnx
+  koyal-hi-120m-tokens.txt
+
+Koyal Hindi 120M was created by Adalat AI:
+https://huggingface.co/adalat-ai/koyal-hi-120m-1.0-onnx
+(commit 7430294230d0eb468efaba028bf410226a8c5ca4)
+
+No copyright notice is supplied with the model.
+
+Its encoder was initialised from the MahaDhwani pretrained Conformer by
+AI4Bharat, Copyright (c) 2025 AI4Bhārat, MIT License
+(https://huggingface.co/ai4bharat/MahaDhwani_pretrained_conformer,
+https://github.com/AI4Bharat/MahaDhwani).
+
+License: Creative Commons Attribution 4.0 International (CC BY 4.0), as
+the model card states. The text is in LICENSES/CC-BY-4.0.txt. License
+text of the model it is built on: LICENSES/MIT-ai4bharat-mahadhwani.txt.
+
+Modified, here: Adalat AI's fp32 ONNX files were rearranged for
+sherpa-onnx's offline NeMo transducer recognizer: the combined decoder
+and joint graph was cut in two and the metadata added. The encoder's 188
+linear layers were stored as symmetric 4-bit weights in blocks of 32
+(ONNX Runtime's MatMulNBits), each block's scale the one with the
+smallest squared error; the decoder and joiner were quantized to int8
+(QInt8). The tokens file is their vocabulary in sherpa-onnx's format. No
+retraining or fine-tuning was involved.
+
+References the card asks to cite: Bhogale et al., Towards Bringing
+Parity in Pretraining Datasets for Low-resource Indian Languages
+(MahaDhwani), ICASSP 2025, doi:10.1109/ICASSP49660.2025.10888018;
+Manohar et al., SCRIBE: Diagnostic Evaluation and Rich Transcription
+Models for Indic ASR, arXiv:2605.20712, 2026.
+
+Provided as-is, without warranties of any kind. No endorsement by the
+authors is implied.
+
+------------------------------------------------------------------------
+
+Pianissimo-no (Norwegian), 4-bit ONNX (release v36)
+
+  pianissimo-no-encoder.int8.onnx
+  pianissimo-no-encoder.nn.int8.onnx
+  pianissimo-no-encoder.int8.weights
+  pianissimo-no-decoder.int8.onnx
+  pianissimo-no-joiner.int8.onnx
+  pianissimo-no-tokens.txt
+
+Pianissimo-no (Norwegian) was created by Klang AI:
+https://huggingface.co/KlangAI/pianissimo-no
+(commit 9706b5c5d546e643ded001fe299cd8d2b371627f, the encoder)
+https://huggingface.co/KlangAI/pianissimo-no-onnx
+(commit 787efb7be7493f05df20fa8693772d68ce1f3304, the other parts)
+
+No copyright notice is supplied with the model.
+
+It is built on NVIDIA's Parakeet TDT 0.6B v3
+(https://huggingface.co/nvidia/parakeet-tdt-0.6b-v3), CC BY 4.0.
+
+License: Creative Commons Attribution 4.0 International (CC BY 4.0), as
+the model card states. The text is in LICENSES/CC-BY-4.0.txt.
+
+Modified, here: Klang AI's encoder limits attention to a window of 20.5
+s to each side. It was exported from their checkpoint with ordinary full
+attention instead, using the same weights: up to 20.5 s of audio the two
+give the same output, and on longer audio each frame sees more context.
+Klang AI's layers that select the written form were added, set to Bokmål
+in encoder.int8.onnx and to Nynorsk in encoder.nn.int8.onnx; both graphs
+read their weights from encoder.int8.weights. The encoder's 265 linear
+layers were stored as symmetric 4-bit weights in blocks of 32 (ONNX
+Runtime's MatMulNBits), with scales weighted by calibration statistics
+from 96 clips of NB Samtale's validation split (Språkbanken, CC0), and
+the two layers of the written form as 8-bit, so the file names' "int8"
+is only the name the app looks for. The combined decoder and joint graph
+was cut in two and quantized to int8 (QInt8). The tokens file is Klang
+AI's vocabulary in sherpa-onnx's format. No retraining or fine-tuning
+was involved.
+
+Provided as-is, without warranties of any kind. No endorsement by the
+authors is implied.
+
+------------------------------------------------------------------------
+
+wav2vec 2.0 XLSR-53 Faroese, int8 ONNX (release v37)
+
+  xlsr-faroese-model.int8.onnx
+  xlsr-faroese-tokens.txt
+
+wav2vec 2.0 XLSR-53 Faroese was created by Carlos Daniel Hernández Mena:
+https://huggingface.co/carlosdanielhernandezmena/wav2vec2-large-xlsr-53-faroese-100h
+(commit 6bef571b4fea8fb26a72312f5b9baa97eb0b0c32)
+
+No copyright notice is supplied with the model.
+
+It is built on Meta's wav2vec2-large-xlsr-53
+(https://huggingface.co/facebook/wav2vec2-large-xlsr-53), Apache License
+2.0.
+
+License: Creative Commons Attribution 4.0 International (CC BY 4.0), as
+the model card states. The text is in LICENSES/CC-BY-4.0.txt. License
+text of the model it is built on: LICENSES/Apache-2.0.txt.
+
+Modified, here: The checkpoint was exported to ONNX in the layout
+sherpa-onnx's Omnilingual ASR recognizer loads, its unknown-letter
+output switched off, and its matrix multiplications quantized to int8
+with ONNX Runtime's dynamic quantization. The tokens file is the model's
+letters in sherpa-onnx's format. No retraining or fine-tuning was
+involved.
+
+Fine-tuned on Ravnursson Faroese Speech and Transcripts
+(http://hdl.handle.net/20.500.12537/276), released by the Ravnur
+Project.
+
+Provided as-is, without warranties of any kind. No endorsement by the
+authors is implied.
+
+------------------------------------------------------------------------
+
+Lomasub-open (Thai), int8 ONNX (release v38)
+
+  lomasub-open-encoder.int8.onnx
+  lomasub-open-decoder.int8.onnx
+  lomasub-open-tokens.txt
+
+Lomasub-open (Thai) was created by Nawawit Kessaraphong:
+https://huggingface.co/lomasub/lomasub-open-onnx
+(commit dbddd3ea9c46022ef552192d2c35de3c7db7a1cf)
+https://huggingface.co/lomasub/lomasub-open
+(commit a72b343410d960b3cc9698b517345ccd0eefc13c, 12 rows of the encoder's position table)
+
+The model's LICENSE file is the Apache License 2.0; no copyright line is
+supplied.
+
+It is built on Whisper small by OpenAI, Copyright (c) 2022 OpenAI, MIT
+License (https://github.com/openai/whisper).
+
+License: Apache License 2.0, as the model card states. The text is in
+LICENSES/Apache-2.0.txt. License text of the model it is built on:
+LICENSES/MIT-openai-whisper.txt.
+
+Modified, here: the author's int8 files, with one change to the encoder:
+the last 12 of the 1,500 rows of its position table were replaced with
+those of the author's later checkpoint, which fixes repeated or made-up
+text when speech fills the whole 30-second window. Everything else in
+the encoder, the decoder and the tokens file are the author's,
+unchanged.
+
+Provided as-is, without warranties of any kind. No endorsement by the
+authors is implied.
+
+------------------------------------------------------------------------
+
+Addis Scribe Streaming (Swahili), int8 ONNX, 1120 ms chunks (release v39)
+
+  addis-scribe-sw-streaming-1120ms-encoder.int8.onnx
+  addis-scribe-sw-streaming-1120ms-decoder.int8.onnx
+  addis-scribe-sw-streaming-1120ms-joiner.int8.onnx
+  addis-scribe-sw-streaming-1120ms-tokens.txt
+
+Addis Scribe Streaming (Swahili) was created by Addis AI:
+https://huggingface.co/addisai/addis-scribe-swahili-streaming
+(commit f9d460131702f6463c391c8dbc47192d519c77b8)
+
+No copyright notice is supplied with the model.
+
+It is built on Nemotron 3.5 ASR — Swahili (streaming) by Tony Kipkemboi
+(https://huggingface.co/Tonykip/nemotron-3.5-swahili-streaming-asr),
+itself built on NVIDIA's Nemotron 3.5 ASR Streaming 0.6B
+(https://huggingface.co/nvidia/nemotron-3.5-asr-streaming-0.6b), both
+under OpenMDW-1.1.
+
+License: OpenMDW License Agreement, version 1.1, as the model card
+states. The text is in LICENSES/OpenMDW-1.1.txt.
+
+Modified, here: The checkpoint's transducer was exported to ONNX with
+k2-fsa's sherpa-onnx export script for Nemotron 3.5, at 1120 ms chunks
+and with the Swahili prompt (sw-KE) as its default, and quantized to
+int8 with ONNX Runtime's dynamic quantization. The tokens file is the
+checkpoint's vocabulary in sherpa-onnx's format. No retraining or
+fine-tuning was involved.
+
+Tony Kipkemboi's model was trained on badrex/swahili-speech-400hr (CC BY
+4.0, Afrivoice / DigitalUmuganda).
+
+Provided as-is, without warranties of any kind. No endorsement by the
+authors is implied.
+
+------------------------------------------------------------------------
+
+Tiny Malaysian STT Transducer (Malay), int8 ONNX (release v40)
+
+  tiny-malaysian-encoder.int8.onnx
+  tiny-malaysian-decoder.int8.onnx
+  tiny-malaysian-joiner.int8.onnx
+  tiny-malaysian-tokens.txt
+
+Tiny Malaysian STT Transducer (Malay) was created by Scicom:
+https://huggingface.co/Scicom-intl/Tiny-Malaysian-STT-Transducer
+(commit 2468e86fe1110cf9ce546ec97a5923b30db9183e)
+
+No copyright notice or license file is supplied with the model; its card
+states the Apache License 2.0.
+
+License: Apache License 2.0, as the model card states. The text is in
+LICENSES/Apache-2.0.txt.
+
+Unchanged: Scicom's own int8 sherpa-onnx files, re-hosted byte for byte
+under these names.
+
+Provided as-is, without warranties of any kind. No endorsement by the
+authors is implied.
+
+------------------------------------------------------------------------
+
+NCSpeech FastConformer (Filipino), 8-bit ONNX (release v41)
+
+  ncspeech-fil-encoder.int8.onnx
+  ncspeech-fil-decoder.int8.onnx
+  ncspeech-fil-joiner.int8.onnx
+  ncspeech-fil-tokens.txt
+
+NCSpeech FastConformer (Filipino) was created by NCSpeech:
+https://huggingface.co/OpenVoiceOS-Model-Exports/stt-tl-fastconformer-hybrid-large-onnx
+(commit e7eb84062e138d2f531ef349f0c5a164846c019b)
+
+No copyright notice is supplied with the model.
+
+OpenVoiceOS exported it to ONNX and publishes that export under the same
+license.
+
+License: Creative Commons Attribution 4.0 International (CC BY 4.0), as
+the model card states. The text is in LICENSES/CC-BY-4.0.txt.
+
+Modified, here: OpenVoiceOS's fp32 ONNX files were rearranged for
+sherpa-onnx's offline NeMo transducer recognizer: the combined decoder
+and joint graph was cut in two and the metadata added. The encoder's 188
+linear layers were stored as 8-bit weights in blocks of 128 (ONNX
+Runtime's MatMulNBits); the decoder and joiner were quantized to int8
+(QInt8). The tokens file is their vocabulary in sherpa-onnx's format. No
+retraining or fine-tuning was involved.
+
+Provided as-is, without warranties of any kind. No endorsement by the
+authors is implied.
+
+------------------------------------------------------------------------
+
+Zipformer2 66M streaming Hebrew, int8 ONNX (release v42)
+
+  zipformer-he-streaming-1280ms-encoder.int8.onnx
+  zipformer-he-streaming-1280ms-decoder.int8.onnx
+  zipformer-he-streaming-1280ms-joiner.int8.onnx
+  zipformer-he-streaming-1280ms-tokens.txt
+
+Zipformer2 66M streaming Hebrew was created by thewh1teagle:
+https://huggingface.co/thewh1teagle/zipformer2-66m-streaming-he
+(commit 6c07526ebfdfc71d12ed4ce6aaebe32774a2613a, folder sherpa-onnx)
+
+No copyright notice is supplied with the model.
+
+It is built on k2-fsa / icefall's English streaming Zipformer
+(https://huggingface.co/Zengwei/icefall-asr-librispeech-streaming-zipformer-2023-05-17,
+https://github.com/k2-fsa/icefall), Apache License 2.0.
+
+License: Creative Commons Attribution 4.0 International (CC BY 4.0), as
+the model card states. The text is in LICENSES/CC-BY-4.0.txt. License
+text of the model it is built on: LICENSES/Apache-2.0.txt.
+
+Unchanged: thewh1teagle's own int8 sherpa-onnx files, re-hosted byte for
+byte under these names.
+
+Trained on audio from ivrit.ai (https://www.ivrit.ai, license:
+https://www.ivrit.ai/en/the-license/).
+
+Provided as-is, without warranties of any kind. No endorsement by the
+authors is implied.
